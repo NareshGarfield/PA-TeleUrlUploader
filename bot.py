@@ -359,16 +359,22 @@ class Uploader:
                 "<b>Supported</b>\n"
                 "• Direct file URLs ending in .zip, .pdf, .mp4, .apk, etc.\n"
                 "• CDN links with query strings or tokens\n"
-                f"• Server redirects (the bot follows up to {MAX_REDIRECTS})\n"
-                "• Renaming: <code>link | new name.ext</code>\n\n"
+                f"• Server redirects (bot follows up to {MAX_REDIRECTS})\n"
+                "• Renaming: <code>link | new name.ext</code>\n"
+                "• Thumbnail: to set /set_thumb | to delete /delete_thumb\n\n"
+                "<b>Commands</b>\n"
+                "• /start — Welcome message and instructions\n"
+                "• /help — usage and limits\n"
+                "• /status — check current job progress\n"
+                "• /cancel — stop the current job\n"
+                "• /id — get your Telegram user ID\n\n"
                 "<b>Not supported</b>\n"
                 "• Web pages, Google Drive/Dropbox share pages, YouTube, social media\n"
                 "• Torrents and magnet links\n"
                 "• Links that require a browser login/cookie\n\n"
                 f"<b>Limits:</b> {self.max_mb} MB per file. One active job per user; "
                 f"{self.max_jobs} job(s) run at once overall.\n\n"
-                "<b>Commands:</b> /status · /cancel · /id\n"
-                "<b>Thumbnail:</b> /set_thumb · /delete_thumb")
+                "Send /id to get your Telegram user ID, then ask the owner to add it to ")
 
     async def handle(self, event):
         if not event.is_private:
