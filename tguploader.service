@@ -1,0 +1,14 @@
+[Unit]
+Description=Telegram uploader bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/tg-uploader
+ExecStart=/home/ubuntu/tg-uploader/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
