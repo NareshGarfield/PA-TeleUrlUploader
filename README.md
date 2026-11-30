@@ -7,22 +7,17 @@ Run these in the VS Code PowerShell terminal inside this folder.
 2. `Copy-Item .env.example .env` then `code -r .env`. Fill API_ID, API_HASH,
    BOT_TOKEN. Leave OWNER_ID empty.
 3. Change `my-tg-uploader` in fly.toml to a unique name.
-4. Deploy (use your app name):
+4. Update your edited file to Oracle Instance:
 
-       flyctl apps create my-tg-uploader
-       Get-Content .env | flyctl secrets import
-       flyctl deploy --ha=false
+       $ip = "SERVER_IP"
+       $key = "C:\path\ssh-key.key"
+       scp -i $key bot.py "ubuntu@${ip}:tg-uploader/"
+       ssh -i $key ubuntu@$ip "grep -n 'def start_text' tg-uploader/bot.py"
+       ssh -i $key -t ubuntu@$ip "sudo systemctl restart tguploader && sleep 5 && sudo systemctl --no-pager status tguploader && sudo journalctl -u tguploader -n 20 --no-pager"
 
-5. Send /start to the bot. Put the number it shows in OWNER_ID, save, then:
-
-       Get-Content .env | flyctl secrets import
-       flyctl status
-
-6. Send a direct link. Rename with: `link | new name.ext`. Stop with /cancel.
+5. Send a direct link. Rename with: `link | new name.ext`. Stop with /cancel.
 
 Optional: add TARGET_CHAT=@yourchannel to .env to upload to a channel
 (the bot must be an admin there), then import secrets again.
-
-Logs: `flyctl logs`. Update: `flyctl deploy --ha=false`.
 
 Only download files you have the right to copy and share.
